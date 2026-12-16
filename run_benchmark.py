@@ -166,14 +166,14 @@ def build_tableA1(summary):
     lookup = {(r["model"], r["feature_set"]): r["auc_mean"] for r in summary}
     rows = []
     for arch, display in TABLEA1_NAMES.items():
-        # The difference is taken between the rounded AUCs, not rounded after
-        # subtraction, so the three columns add up as printed.
-        compare = round(lookup[(arch, "ComParE_2016")], 3)
-        egemaps = round(lookup[(arch, "eGeMAPSv02")], 3)
+        # The difference is taken at full precision and rounded afterwards, so
+        # it can be off by 0.001 from subtracting the two rounded columns.
+        compare = lookup[(arch, "ComParE_2016")]
+        egemaps = lookup[(arch, "eGeMAPSv02")]
         rows.append({
             "Architecture": display,
-            "ComParE_2016": compare,
-            "eGeMAPSv02": egemaps,
+            "ComParE_2016": round(compare, 3),
+            "eGeMAPSv02": round(egemaps, 3),
             "Difference": f"{compare - egemaps:+.3f}",
         })
     table = pd.DataFrame(rows).sort_values("Difference", ascending=False)
@@ -182,6 +182,8 @@ def build_tableA1(summary):
     p = stats.exact_sign_test(wins, len(rows))
     print(f"\n  ComParE_2016 higher in {wins} of {len(rows)} architectures, "
           f"two-sided exact sign test p = {p:.3f}")
+    print("  Differences are computed before rounding, so a row can read "
+          "0.001 away\n  from the subtraction of the two columns as printed.")
     return table.reset_index(drop=True)
 
 

@@ -1,6 +1,9 @@
-# Heart failure classification from voice: a speaker-independent benchmark
+# How Well Does Voice-Based Heart Failure Assessment Work Under Data Scarcity?
 
-Code for the Voice_HF experiment reported in *(paper title, journal, year)*.
+Code for the Voice_HF experiment reported in "How Well Does Voice-Based Heart
+Failure Assessment Work Under Data Scarcity? Benchmarking Deep and Classical
+Models, Acoustic Feature Sets and Augmentation", Speech Communication
+(submitted), 2026.
 
 The study asks whether paired admission and discharge voice recordings from
 heart failure patients can be told apart from openSMILE acoustic features, and
@@ -9,8 +12,8 @@ speaker-independent protocol. The short answer is that at 108 patients the
 leading classical and deep models cannot be separated, and that no feature-level
 augmentation method helps consistently.
 
-Two choices in the protocol are worth stating up front, because they are the
-reason the numbers here are lower than some published on similar data:
+Two choices in the protocol are worth stating up front, because they are why
+these estimates may be more conservative than some reported on similar data:
 
 - **Splits are grouped by patient.** Each patient contributes an admission and a
   discharge recording. Any split that is not grouped can put one in training
@@ -31,10 +34,14 @@ The `voicehf/` package holds the shared pieces: data loading, the architectures,
 the cross-validation engine, the classical baselines, the augmenters, and the
 statistical tests.
 
+In Table A.1 the Difference column is computed before rounding, so a row can
+read 0.001 away from subtracting the two columns as they are printed. CNN, at
+0.590 and 0.544, shows +0.047.
+
 ## Setup
 
 ```bash
-git clone https://github.com/<user>/hf-speech-benchmark.git
+git clone https://github.com/NehaCh11/hf-speech-benchmark.git
 cd hf-speech-benchmark
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -134,9 +141,13 @@ and PyTorch both change random streams between releases.
 
 ```bibtex
 @article{chaudhary2026voicehf,
-  title   = {(paper title)},
-  author  = {Chaudhary, Neha and (co-authors)},
-  journal = {(journal)},
+  title   = {How Well Does Voice-Based Heart Failure Assessment Work Under
+             Data Scarcity? Benchmarking Deep and Classical Models, Acoustic
+             Feature Sets and Augmentation},
+  author  = {Chaudhary, Neha and Iqbal, Uzair and Azzuhri, Saaidal Razalli
+             and Tieng, Francis Yew Fu and Ishtiaq, Uzair},
+  journal = {Speech Communication},
+  note    = {Submitted},
   year    = {2026}
 }
 ```
