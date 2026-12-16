@@ -1,0 +1,7 @@
+Architecture,ComParE_2016,eGeMAPSv02,Difference
+Residual MLP,0.636,0.573,+0.063
+MLP,0.613,0.565,+0.048
+CNN,0.59,0.544,+0.047
+LSTM-Transformer,0.638,0.599,+0.039
+BiLSTM,0.618,0.597,+0.021
+Transformer,0.626,0.608,+0.018
