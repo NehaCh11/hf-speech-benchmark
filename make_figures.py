@@ -7,7 +7,7 @@ Reads the pooled out-of-fold predictions written by run_benchmark.py and draws:
     results/figures/perfold_metrics.png    Figure 4, AUC, F1 and accuracy by fold
 
 Pooling the out-of-fold predictions means every curve is computed on all 216
-recordings exactly once, which is also what the DeLong tests in Table 1 use.
+recordings exactly once, which is also what the DeLong tests in Table 2 use.
 
 Run run_benchmark.py first.
 

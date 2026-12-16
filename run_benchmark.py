@@ -5,7 +5,7 @@ feature sets under the grouped protocol, then writes:
 
     results/oof_predictions.npz       pooled out-of-fold scores and labels
     results/perfold_metrics.csv       per-fold metrics for every configuration
-    results/table1_classification.csv Table 1, with DeLong tests and BH q-values
+    results/table2_classification.csv Table 2, with DeLong tests and BH q-values
     results/tableA1_feature_sets.csv  Table A.1, feature sets across six
                                       architectures
 
@@ -35,8 +35,8 @@ FEATURE_SETS = ["ComParE_2016", "eGeMAPSv02"]
 DEEP_ARCHITECTURES = SIX_ARCHITECTURES
 CLASSICAL_MODELS = ["RandomForest", "SVM-RBF"]
 
-# Display names, in the order Table 1 presents them.
-TABLE1_MODELS = [
+# Display names, in the order Table 2 presents them.
+TABLE2_MODELS = [
     ("RandomForest", "Random forest"),
     ("SVM-RBF", "SVM-RBF"),
     ("Hybrid", "LSTM-Transformer"),
@@ -115,11 +115,11 @@ def run_feature_set(feature_set, task, epochs):
     return summary, perfold, scores, y
 
 
-def build_table1(scores_by_fs, y, summary):
-    """Table 1: fold means, pooled DeLong AUC with CI, and BH-corrected tests."""
+def build_table2(scores_by_fs, y, summary):
+    """Table 2: fold means, pooled DeLong AUC with CI, and BH-corrected tests."""
     labels, score_rows = [], []
     for feature_set in FEATURE_SETS:
-        for key, display in TABLE1_MODELS:
+        for key, display in TABLE2_MODELS:
             labels.append((display, feature_set, key))
             score_rows.append(scores_by_fs[feature_set][key])
 
@@ -220,17 +220,17 @@ def main():
         os.path.join(RESULTS_DIR, "perfold_metrics.csv"), index=False
     )
 
-    table1 = build_table1(scores_by_fs, labels, summary)
-    table1.to_csv(os.path.join(RESULTS_DIR, "table1_classification.csv"), index=False)
+    table2 = build_table2(scores_by_fs, labels, summary)
+    table2.to_csv(os.path.join(RESULTS_DIR, "table2_classification.csv"), index=False)
 
     tableA1 = build_tableA1(summary)
     tableA1.to_csv(os.path.join(RESULTS_DIR, "tableA1_feature_sets.csv"), index=False)
 
     pd.set_option("display.width", 200)
     print("\n" + "=" * 74)
-    print("Table 1: heart failure classification")
+    print("Table 2: heart failure classification")
     print("=" * 74)
-    print(table1.to_string(index=False))
+    print(table2.to_string(index=False))
     print("\n" + "=" * 74)
     print("Table A.1: feature sets across six architectures")
     print("=" * 74)

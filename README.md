@@ -26,7 +26,7 @@ these estimates may be more conservative than some reported on similar data:
 
 | Script | Produces |
 | --- | --- |
-| `run_benchmark.py` | Table 1 (classification, DeLong tests, BH q-values), Table A.1 (feature sets across six architectures), and the pooled out-of-fold predictions |
+| `run_benchmark.py` | Table 2 (classification, DeLong tests, BH q-values), Table A.1 (feature sets across six architectures), and the pooled out-of-fold predictions |
 | `run_augmentation.py` | Table 3 (eight augmentation settings across eleven architectures) |
 | `make_figures.py` | Figures 2 to 4 (ROC curves, confusion matrices, per-fold metrics) |
 
@@ -61,7 +61,7 @@ which should print 216 rows from 108 patients for both feature sets.
 ## Reproducing the paper
 
 ```bash
-# Table 1, Table A.1, and the out-of-fold predictions
+# Table 2, Table A.1, and the out-of-fold predictions
 python run_benchmark.py
 
 # Figures 2 to 4 (needs run_benchmark.py first)
