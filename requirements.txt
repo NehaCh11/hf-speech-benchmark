@@ -1,0 +1,10 @@
+# Versions the reported results were produced with (Python 3.10.20).
+# scikit-learn and PyTorch are the two that matter most for exact
+# reproduction: both affect random streams across releases.
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.15.3
+torch==2.12.0
+matplotlib==3.10.9
+imbalanced-learn==0.14.1

@@ -1,0 +1,22 @@
+# Voice_HF is not redistributed here; see README.md
+data/*.pkl
+data/*.csv
+
+# Generated outputs
+results/*.npz
+results/figures/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
