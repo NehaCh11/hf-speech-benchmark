@@ -89,13 +89,17 @@ Measured on four CPU cores, no GPU:
 
 | Script | Time |
 | --- | --- |
-| `run_benchmark.py` | about 40 minutes |
-| `make_figures.py` | a few seconds |
-| `run_augmentation.py --architectures BiLSTM Transformer Hybrid` | about 2 hours |
-| `run_augmentation.py` (all eleven) | about 8 hours |
+| `run_benchmark.py` | 7 minutes |
+| `make_figures.py` | under a minute |
+| `run_augmentation.py --architectures BiLSTM Transformer Hybrid` | 50 minutes |
+| `run_augmentation.py` (all eleven) | 3 hours 40 minutes |
 
-The diffusion augmenter is most of the cost. It is fitted once per fold and
-reused across architectures rather than refitted for each one.
+The cost is uneven. FT-Transformer alone is about a third of the full sweep and
+AutoInt another seventh, while SNN finishes all sixteen of its cells in under
+four minutes. Augmented settings cost roughly twice their no-augmentation
+counterpart, because `expand_factor = 2.0` doubles the training split. The
+diffusion model is fitted once per fold and reused across architectures, which
+costs about two minutes on whichever architecture runs first.
 
 ## Protocol
 
