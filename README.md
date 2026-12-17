@@ -141,6 +141,36 @@ running it inside the full sweep.
 Exact reproduction needs the pinned versions in `requirements.txt`. scikit-learn
 and PyTorch both change random streams between releases.
 
+#### The SMOTE column of Table 3 is hardware sensitive
+
+Every other cell of Table 3 reproduces to three decimals on a different
+machine. The SMOTE cells do not, and can move by up to about 0.02 each.
+
+The cause is not randomness in the augmenter, which is seeded like the rest.
+Reducing ComParE_2016 with PCA involves a randomized SVD whose floating-point
+reduction order depends on how many BLAS threads are available, so the reduced
+features differ in their last bits between machines. Every augmenter except
+SMOTE is a smooth elementwise transform, where a last-bit change stays a
+last-bit change. SMOTE instead makes a discrete choice: it interpolates towards
+a nearest neighbour. A last-bit change can flip which neighbour is nearest,
+which produces genuinely different synthetic rows and a visibly different
+score.
+
+Values published in the paper against a re-run on different hardware:
+
+| Row | Published | Re-run |
+| --- | --- | --- |
+| BiLSTM | 0.601 | 0.586 |
+| Transformer | 0.631 | 0.620 |
+| Mean of 11 architectures | 0.609 | 0.600 |
+
+The conclusions are unchanged. On the re-run the largest mean change against no
+augmentation is +0.006 rather than +0.010, and no method improves AUC
+consistently across architectures, which is what the paper reports. Only the
+ranking within a set of differences this small is affected. Pinning
+`OMP_NUM_THREADS` makes a given machine self-consistent, but will not recover
+another machine's values.
+
 ## Citation
 
 ```bibtex
