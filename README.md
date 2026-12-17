@@ -174,7 +174,7 @@ other, but will not recover the values from an environment that differed.
 ## Citation
 
 ```bibtex
-@article{chaudhary2026voicehf,
+@article{chaudhary2026hfbenchmark,
   title   = {How Well Does Voice-Based Heart Failure Assessment Work Under
              Data Scarcity? Benchmarking Deep and Classical Models, Acoustic
              Feature Sets and Augmentation},
